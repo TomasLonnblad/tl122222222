@@ -1,17 +1,17 @@
 "use client"
 import { BubbleBackgroundDemo } from '../components/demo-components-backgrounds-bubble';
+import clsx from "clsx";
 
-type BubbleBackgroundDemoProps = {
-  interactive: boolean;
-};
+interface BubbleBackgroundDemoProps {
+  interactive?: boolean;
+  className?: string; // <-- add this
+  // ...other props
+}
 
-export default function BubbleBackgroundDemoPage({
-  interactive,
-}: BubbleBackgroundDemoProps) {
+export default function BubbleBackgroundDemo({ interactive, className }: BubbleBackgroundDemoProps) {
   return (
-    <BubbleBackgroundDemo
-      interactive={interactive}
-      className="absolute inset-0 flex items-center justify-center rounded-xl"
-    />
+    <div className={clsx("absolute inset-0 flex items-center justify-center rounded-xl", className)}>
+      {/* ...component internals */}
+    </div>
   );
-};
+}
